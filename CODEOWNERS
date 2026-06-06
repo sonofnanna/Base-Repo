@@ -1,0 +1,38 @@
+# CODEOWNERS — Required reviewers per path
+#
+# These owners will be automatically requested for review when someone opens a pull request
+# that modifies code in the specified path.
+
+# Framework governance and agent instruction files
+# Owner: framework maintainer (replace @owner with actual GitHub username)
+
+/AGENTS.md @sonofnanna
+/CLAUDE.md @sonofnanna
+/CHANGELOG.md @sonofnanna
+/SECURITY.md @sonofnanna
+/HOW-TO-USE.md @sonofnanna
+/SETUP-BASE-REPO.md @sonofnanna
+/SETUP-NEW-PROJECT.md @sonofnanna
+/CODEOWNERS @sonofnanna
+/.gitignore @sonofnanna
+/.claude/ @sonofnanna
+
+# Agent instruction files
+/agents/SPECIFIER.md @sonofnanna
+/agents/SCOPER.md @sonofnanna
+/agents/PLANNER.md @sonofnanna
+/agents/DESIGNER.md @sonofnanna
+/agents/TEST_MANAGER.md @sonofnanna
+/agents/DEVELOPER.md @sonofnanna
+/agents/GITWRANGLER.md @sonofnanna
+/agents/VERIFIER.md @sonofnanna
+/agents/USER.md @sonofnanna
+/agents/DOCUMENTER.md @sonofnanna
+/agents/DEPLOYER.md @sonofnanna
+/agents/SECURITY_PENTESTER.md @sonofnanna
+/agents/RETROER.md @sonofnanna
+
+# Reference layers (tools, personas, references)
+/tools/ @sonofnanna
+/personas/ @sonofnanna
+/references/ @sonofnanna

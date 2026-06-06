@@ -1,0 +1,18 @@
+{
+  "//": "Recommended VS Code extensions for this framework. Tech-stack-agnostic baseline.",
+  "//1": "When a project's tech stack is decided, add stack-specific extensions to this list.",
+  "//2": "VS Code will prompt the user to install recommendations on first opening the workspace.",
+  "recommendations": [
+    "editorconfig.editorconfig",
+    "yzhang.markdown-all-in-one",
+    "davidanson.vscode-markdownlint",
+    "streetsidesoftware.code-spell-checker",
+    "eamodio.gitlens",
+    "github.vscode-pull-request-github",
+    "redhat.vscode-yaml",
+    "tamasfe.even-better-toml",
+    "wayou.vscode-todo-highlight",
+    "mhutchie.git-graph"
+  ],
+  "unwantedRecommendations": []
+}

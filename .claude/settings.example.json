@@ -1,0 +1,76 @@
+{
+  "//": [
+    "Claude Code project settings for the AI Coding Framework.",
+    "Copy this file to .claude/settings.json and tune for your project.",
+    "This file IS checked into source control — it defines team-shared permissions.",
+    "Personal overrides go in .claude/settings.local.json (NOT checked in).",
+    "Reference: https://code.claude.com/docs/en/settings"
+  ],
+
+  "$schema": "https://schemas.anthropic.com/claude-code/settings.json",
+
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(gh:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(echo:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(diff:*)",
+      "Read(**)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.production)",
+      "Read(.env.staging)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Write(.env)",
+      "Write(.env.local)",
+      "Write(.env.production)",
+      "Write(**/.env)",
+      "Bash(rm -rf /*)",
+      "Bash(chmod 777:*)",
+      "Bash(sudo:*)"
+    ],
+
+    "//deny_note": [
+      "Agents must never read or write .env files (secrets must not be in source).",
+      "Add stack-specific allow rules below when you know the project's tech stack.",
+      "Example for Node.js: 'Bash(npm:*)', 'Bash(node:*)', 'Bash(npx:*)'",
+      "Example for Python: 'Bash(python:*)', 'Bash(pip:*)', 'Bash(pytest:*)'",
+      "Example for Docker: 'Bash(docker:*)'"
+    ]
+  },
+
+  "attribution": {
+    "commits": true,
+    "pullRequests": true
+  },
+
+  "spinnerTipsEnabled": false,
+
+  "//write_scopes_note": [
+    "Write and Edit permissions are intentionally not pre-allowed at the project level.",
+    "Grant them in .claude/settings.local.json for personal sessions, or add them here",
+    "once you understand exactly which paths each agent role should be writing to.",
+    "Typical grant for Developer role:",
+    "  'Write(src/**)', 'Edit(src/**)', 'Write(docs/**)', 'Edit(docs/**)',",
+    "  'Write(project/**)', 'Write(design/**)', 'Write(verifier/**)',",
+    "  'Write(uat/**)', 'Write(pen-test/**)', 'Write(retro/**)'",
+    "Typical grant for Documenter role:",
+    "  'Write(docs/**)', 'Edit(docs/**)', 'Edit(README.md)'"
+  ]
+}

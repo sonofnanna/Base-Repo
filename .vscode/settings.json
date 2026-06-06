@@ -1,0 +1,89 @@
+{
+  "//": "Baseline VS Code workspace settings. Tech-stack-agnostic. Stack-specific overrides added per project.",
+
+  "editor.formatOnSave": true,
+  "editor.rulers": [100],
+  "editor.renderWhitespace": "boundary",
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.guides.bracketPairs": "active",
+  "editor.suggestSelection": "first",
+
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/dist": true,
+    "**/build": true
+  },
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "**/.next": true,
+    "**/.nuxt": true,
+    "package-lock.json": true,
+    "yarn.lock": true,
+    "pnpm-lock.yaml": true
+  },
+
+  "// markdown": "Markdown — preserve trailing whitespace, no auto-trim",
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false,
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  },
+
+  "// makefile": "Makefiles require tabs",
+  "[makefile]": {
+    "editor.insertSpaces": false
+  },
+
+  "// git": "Git conventions",
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.enableSmartCommit": false,
+
+  "// spell-check": "Code Spell Checker baseline — add project terms via cSpell.words in a project-level override",
+  "cSpell.words": [],
+  "cSpell.enabledLanguageIds": [
+    "markdown",
+    "plaintext",
+    "yaml",
+    "yml",
+    "json"
+  ],
+
+  "// todo-highlight": "Highlight TODO/FIXME/HACK markers — these should never appear in committed code per AGENTS.md",
+  "todohighlight.keywords": [
+    {
+      "text": "TODO:",
+      "color": "#fff",
+      "backgroundColor": "#ff8c00"
+    },
+    {
+      "text": "FIXME:",
+      "color": "#fff",
+      "backgroundColor": "#ff0000"
+    },
+    {
+      "text": "HACK:",
+      "color": "#fff",
+      "backgroundColor": "#ff0000"
+    }
+  ]
+}

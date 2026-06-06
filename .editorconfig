@@ -1,0 +1,45 @@
+# EditorConfig — https://editorconfig.org
+# Applies baseline formatting rules across editors. VS Code reads this natively;
+# most other editors support it via extension.
+
+# Top-most EditorConfig file
+root = true
+
+# Defaults for everything
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 100
+
+# Markdown — preserve trailing whitespace (two-space line breaks have meaning)
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Makefiles — require tabs
+[Makefile]
+indent_style = tab
+
+# Python — 4-space indent is conventional
+[*.py]
+indent_size = 4
+
+# Go — tab indent is conventional
+[*.go]
+indent_style = tab
+
+# YAML — 2-space indent (also the default, but explicit)
+[*.{yml,yaml}]
+indent_size = 2
+
+# JSON — 2-space indent
+[*.json]
+indent_size = 2
+
+# Batch and PowerShell — Windows line endings
+[*.{bat,cmd,ps1}]
+end_of_line = crlf
