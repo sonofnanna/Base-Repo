@@ -26,10 +26,10 @@ Agents must **not**:
 ## Conventions
 
 - **Branching:** `main` is always deployable. Work happens on feature branches.
-- **Branch naming:** `<agent>/<short-description>` — e.g. `developer/add-auth-flow`, `verifier/run-2-fixes`.
-- **Commit messages:** `[agent-name] short description` — e.g. `[Developer] implement user authentication flow`.
+- **Branch naming:** `<agent>/<short-description>` — e.g. `developer/add-auth-flow`, `developer/audit-run-2-fixes`.
+- **Commit messages:** `[Component] short description` — e.g. `[API] Add user authentication endpoint`.
 - **Pull request titles:** Mirror the commit message format.
-- **Pull request body:** Must reference the milestone, the agent run, and the relevant Verifier/User PASS evidence where applicable.
+- **Pull request body:** Must reference the milestone, the agent run, and the relevant Auditor PASS evidence where applicable.
 - **No squash without approval.** Default merge strategy is documented per project; if unspecified, default to merge commits to preserve agent attribution.
 
 ## Read before touching

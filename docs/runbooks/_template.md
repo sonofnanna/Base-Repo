@@ -66,7 +66,7 @@ Once the immediate issue is resolved:
 
 - [ ] File an incident report (link to template if one exists).
 - [ ] Update this runbook if the diagnostic or resolution steps need refinement.
-- [ ] Identify any related runbook gaps and flag them to the Documenter.
+- [ ] Identify any related runbook gaps and flag them to the Release Engineer.
 - [ ] If root cause analysis indicates a code fix is needed, file an issue using `.github/ISSUE_TEMPLATE/bug_report.md`.
 - [ ] If a variation from any governing document was made during response, record it in `project/variations.md`.
 

@@ -49,16 +49,14 @@ Reference files do not need a rigid template, but they must:
 
 | Agent | Typical references consulted |
 |---|---|
-| Specifier | None directly (uses spec materials and `personas/`). |
-| Scoper | None directly. |
-| Planner | All — cites the relevant references in each downstream brief. |
-| Designer | `accessibility-checklist.md`, any stack-specific UI references. |
-| Developer | `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, plus every tech-stack reference relevant to the work. |
-| Verifier | All four core checklists. Stack-specific references to verify the Developer applied them. |
-| User | `accessibility-checklist.md` (for accessibility-related UAT). |
-| Deployer | `security-checklist.md` (for deployment-time security checks). |
+| Architect | `architecture-principles.md` — Phase 2 conformance table requires addressing all ten principles. |
+| Planner | All — cites the relevant references in each downstream brief so agents know exactly what to read. |
+| Designer | `accessibility-checklist.md`, `architecture-principles.md`, any stack-specific UI references (e.g. `react.md`). |
+| Developer | `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, `architecture-principles.md`, plus every tech-stack reference matching the chosen stack. |
+| Auditor | All four core checklists. Stack-specific references to verify the Developer applied them. `architecture-principles.md` for the Architect persona code review. |
+| Release Engineer | `security-checklist.md` (deployment-time security checks). |
 | Security Pentester | `security-checklist.md` is the floor; the Pentester goes beyond it. |
-| Retroer | Reviews whether the references were adequate for this cycle. Recommends additions. |
+| Retroer | Reviews whether the references were adequate for this cycle. Recommends new additions. |
 
 ## Rules
 

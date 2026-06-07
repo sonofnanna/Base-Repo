@@ -209,19 +209,21 @@ claude
 
 **In VS Code:** Click the Claude Code icon in the activity bar (side panel).
 
-### Starting the Specifier
+### Starting the Architect (Phase 1 — Specification)
 
 Paste this into the Claude Code prompt:
 
 ```
-You are the Specifier. Read AGENTS.md and agents/SPECIFIER.md before doing anything.
+You are the Architect. Read AGENTS.md and agents/ARCHITECT.md before doing anything.
 
 I want to build: [one-sentence description of what you're building]
+
+Run Phase 1 — specification extraction.
 
 [Attach any: meeting notes, existing requirements, UI mockups, brand guides]
 ```
 
-Claude Code will read `CLAUDE.md` at startup (automatic), then `AGENTS.md`, then `agents/SPECIFIER.md`, then begin the structured interview process.
+Claude Code will read `CLAUDE.md` at startup (automatic), then `AGENTS.md`, then `agents/ARCHITECT.md`, then begin the structured interview process.
 
 ### Checking Claude Code read the right files
 
@@ -237,14 +239,14 @@ This lists the files Claude Code has loaded. You should see `CLAUDE.md`, `AGENTS
 
 ## Quick reference: starting each agent
 
-Once the Specifier has produced `project/spec.md`, use these prompts to continue the pipeline. See `HOW-TO-USE.md` for the full set.
+Once the Architect has produced `project/spec.md` and `project/scope.md`, use these prompts to continue the pipeline. See `HOW-TO-USE.md` for the full set.
 
 ```
-# Scoper
-You are the Scoper. Read AGENTS.md and agents/SCOPER.md before doing anything.
-The confirmed specification is in project/spec.md.
+# Architect Phase 2 (after spec confirmed)
+You are the Architect. Read AGENTS.md and agents/ARCHITECT.md before doing anything.
+The confirmed specification is in project/spec.md. Run Phase 2 — milestone decomposition.
 
-# Planner
+# Planner (after scope confirmed)
 You are the Planner. Read AGENTS.md and agents/PLANNER.md before doing anything.
 The confirmed specification is in project/spec.md.
 The confirmed scope is in project/scope.md.
@@ -253,10 +255,10 @@ The confirmed scope is in project/scope.md.
 You are the Developer. Read AGENTS.md and agents/DEVELOPER.md before doing anything.
 Your project-specific brief is in project/[project]-developer-brief.md.
 
-# Verifier (first run)
-You are the Verifier. Read AGENTS.md and agents/VERIFIER.md before doing anything.
-Your project-specific brief is in project/[project]-verifier-brief.md.
-The codebase is in src/. This is run-1.
+# Auditor Phase A (test design, first run)
+You are the Auditor. Read AGENTS.md and agents/AUDITOR.md before doing anything.
+Your project-specific brief is in project/[project]-auditor-brief.md.
+Run Phase A — test design. This is run-1.
 ```
 
 ---
