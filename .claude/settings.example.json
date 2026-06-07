@@ -13,6 +13,8 @@
     "allow": [
       "Bash(git:*)",
       "Bash(gh:*)",
+      "Bash(powershell:*)",
+      "Bash(pwsh:*)",
       "Bash(ls:*)",
       "Bash(cat:*)",
       "Bash(find:*)",
@@ -43,11 +45,22 @@
       "Write(**/.env)",
       "Bash(rm -rf /*)",
       "Bash(chmod 777:*)",
-      "Bash(sudo:*)"
+      "Bash(sudo:*)",
+      "Bash(git push --force)",
+      "Bash(git push -f)",
+      "Bash(git reset --hard)",
+      "Bash(git checkout -- .)",
+      "Bash(git clean -f)",
+      "Bash(git branch -D)"
     ],
 
     "//deny_note": [
       "Agents must never read or write .env files (secrets must not be in source).",
+      "Destructive git operations are denied at the permission layer to enforce agent instruction rules",
+      "  (no force-push, no hard reset, no discarding working changes, no remote branch deletion).",
+      "PowerShell is broadly allowed (powershell:* / pwsh:*) — the deny rules above and agent",
+      "  instruction files provide the guardrails. If you need tighter control, replace the broad",
+      "  grant with specific script paths, e.g. 'Bash(powershell -File scripts/*.ps1)'.",
       "Add stack-specific allow rules below when you know the project's tech stack.",
       "Example for Node.js: 'Bash(npm:*)', 'Bash(node:*)', 'Bash(npx:*)'",
       "Example for Python: 'Bash(python:*)', 'Bash(pip:*)', 'Bash(pytest:*)'",

@@ -12,30 +12,38 @@ This changelog tracks changes to the **framework itself** — the agent instruct
 
 Use this section to track changes since the last release. The Retroer proposes entries here as part of each retrospective cycle. Move them to a new version section when cutting a release.
 
+---
+
+## [0.2.0] — Agent Roster Re-architecture
+
 ### Added
-- **`agents/TEST_MANAGER.md`** — thirteenth agent. Produces comprehensive UAT test scripts covering happy path, edge cases, boundary cases (screen limits, data volume, time-based), usability scenarios, and anticipated misuse patterns. Sits between Designer and Developer in the pipeline. Reviews UAT run results and proposes additional test cases based on findings. Outputs to `project/[project]-test-scripts.md`. Future expansion: could plan all test pyramid levels (unit, integration, e2e).
-- **Test Manager checkpoint** added to the human checkpoint matrix in `AGENTS.md` — UAT test scripts require approval before Developer begins.
-- **`agents/GITWRANGLER.md`** — twelfth agent. Handles Git/GitHub operations: creates commits and PRs, monitors CI/CD pipeline status (polling at 1 minute then 15 seconds), diagnoses failures without fixing code, maintains repository health (detects dead branches, merge conflicts, stale PRs). Requires human approval for all branch deletions. Logs all CI/CD failures and health check findings in `observations/gitwrangler/` for Retroer review.
-- **GitWrangler checkpoint** added to the human checkpoint matrix in `AGENTS.md` — branch deletions require explicit approval before execution.
-- **`CLAUDE.md`** — Claude Code entry point. Read automatically at session start. Tells Claude Code which agent role to adopt, where the governing documents are, the non-negotiable rules, and how to open a session.
-- **`.claude/settings.example.json`** — committed base permissions template. Copy to `.claude/settings.json` per project and add stack-specific `allow` rules.
-- **`.gitignore`** — covers Claude Code local settings, `.env` files, OS artefacts, and common build outputs. Stack-specific entries added when tech stack is confirmed.
-- **`SETUP-BASE-REPO.md`** — one-time guide for framework owners: create the GitHub Template Repository, configure branch protection, fill CODEOWNERS, connect the GitHub MCP server.
-- **`SETUP-NEW-PROJECT.md`** — per-project guide: use the template to create a new repo, connect VS Code (including auto-save configuration), install and authenticate Claude Code, configure `.claude/settings.json`, and run the first Specifier session.
-- **`CODEOWNERS`** entries added for `CLAUDE.md`, `.claude/`, `SETUP-BASE-REPO.md`, `SETUP-NEW-PROJECT.md`, `.gitignore`, `TEST_MANAGER.md`, `GITWRANGLER.md`.
-- **`README.md` as scaffold staple** — present from project start, initialised by the Planner from `project/spec.md` content, updateable by both Documenter and human contributors. Independent of the Documenter so every project has a front door regardless of whether the Documenter is run.
-- **`docs/runbooks/`** — folder convention with `README.md` and `_template.md` defining a consistent runbook format (symptom → severity → immediate response → diagnosis → resolution → escalation → post-incident).
-- **Documenter checkpoint** added to the human checkpoint matrix in `AGENTS.md` — run scope is approved before any document is produced.
-- **12th Retroer analysis dimension** — Documentation Adequacy. Tracks whether docs stayed current, whether runbooks proved accurate when invoked, whether `README.md` drift occurred.
+- **`agents/ARCHITECT.md`** — merges former Specifier and Scoper agents into one two-phase agent. Phase 1 extracts the specification; Phase 2 produces `project/scope.md` and `docs/solutions-architecture.md`. A hard human checkpoint separates the phases.
+- **`docs/solutions-architecture.md` template** — produced by Architect Phase 2. Consumed by Designer (sections 3, 6, 7), Developer (all sections, must conform), Auditor (Architect persona verifies implementation conforms), and Release Engineer (compares intended vs as-built). Twelve sections covering System Overview through Architectural Risks.
+- **`agents/AUDITOR.md`** — merges former Test Manager, Verifier, and User agents into one two-phase agent. Phase A designs all tests; Phase B executes them. Unified output under `audit/run-N/` with subfolders `test-design/`, `code-review/`, `uat/`, `integration/`, `agent-tests/`, plus `summary.md` and `delta.md`.
+- **`agents/RELEASE_ENGINEER.md`** — merges former Documenter and Deployer agents into one two-mode agent. Mode is declared at each invocation. Documenter mode produces as-built docs; Deployer mode deploys validated code.
+- **`references/architecture-principles.md`** — ten standing principles (Separation of Concerns, Explicit Over Implicit, Security by Default, Design for Failure, Observable Systems, Data Integrity Over Speed, Evolutionary Architecture, Right-Sized Components, One Source of Truth Per Domain, Human-Readable Audit Trail). Consumed by Architect (conformance table), Developer (implementation choices), Auditor (review criteria), Retroer (adequacy review).
+- **`references/nodejs.md`**, **`references/python.md`**, **`references/react.md`**, **`references/postgres.md`** — one-shot stack references for Developer and Auditor: conventions, patterns, pitfalls, testing setup, error handling idioms — specific to how this framework uses each stack.
+- **`observations/README.md`** — format and ownership guidance for the cross-agent observation log.
+- **`personas/project-lead.md`** — persona definition for the human approver role. Agents interact with "the human" at every checkpoint; this file defines their profile, goals, communication preferences, and escalation path.
+- **`.claude/settings.example.json`** — PowerShell (`powershell:*`, `pwsh:*`) added to allow list. Destructive git operations (`push --force`, `reset --hard`, `checkout -- .`, `clean -f`, `branch -D`) added to deny list to enforce agent instruction guardrails at the permission layer.
+- **Scaffold `.gitkeep` files** — `design/`, `src/`, `docs/adr/`, `observations/`, `audit/`, `pen-test/`, `retro/` — all empty directories are now tracked in git.
 
 ### Changed
-- **`AGENTS.md`** — role table, pipeline diagram, repo structure, human checkpoint matrix all updated to include Test Manager and GitWrangler.
-- **`agents/PLANNER.md`** — now produces test-manager-brief (#2) and gitwrangler-brief (#4), plus initialises `README.md` at project start, and produces an eighth output: `[project]-documenter-brief.md`. All briefs renumbered to 1-11.
-- **`agents/RETROER.md`** — twelve analysis dimensions instead of eleven.
-- **`HOW-TO-USE.md`** — repo structure, agent overview (now 13 agents), starting prompts, and human checkpoints all updated to include Test Manager and GitWrangler.
+- **`agents/DEVELOPER.md`** — absorbs all GitWrangler functions: commits, PRs, CI/CD monitoring (1 min then 15s polling, 30 min timeout), repository health checks (dead branches >90 days, stale PRs >30 days). Reads `docs/solutions-architecture.md` and `references/architecture-principles.md` at pre-commencement. Creates `src/`, `docs/adr/`, `observations/` if they don't exist.
+- **`agents/PLANNER.md`** — reduced to six downstream briefs (Designer, Developer, Auditor, Release Engineer, Security Pentester, Retroer). Reads `docs/solutions-architecture.md` to ensure briefs are consistent with architectural decisions. Reads all `retro/run-N/report.md` files to incorporate prior-cycle failure patterns into downstream briefs.
+- **`agents/DESIGNER.md`** — reads `docs/solutions-architecture.md` sections 3, 6, 7 at pre-commencement. Creates `design/`, `design/screens/`, `design/flows/`, `design/assets/` if they don't exist.
+- **`agents/RETROER.md`** — updated to reference 8-agent roster, unified `audit/run-N/` output structure, and `observations/` folder.
+- **`AGENTS.md`** — pipeline, roster table, repo structure, and human checkpoint matrix updated to 8-agent roster. All agents read `retro/run-N/applied-changes.md` at pre-commencement. Cycle limits codified: Auditor↔Developer 3 max, Pentester↔Developer 2 max.
+- **`HOW-TO-USE.md`** — 8-agent roster, updated starting prompts, updated repo structure diagram, updated human checkpoint matrix.
+- **`CLAUDE.md`** — 8-agent roster, updated key locations (including `docs/solutions-architecture.md`), updated non-negotiable rules.
+- **`references/README.md`** — agent-reference table updated to 8-agent names.
 
 ### Removed
-- (none)
+- **`agents/SPECIFIER.md`**, **`agents/SCOPER.md`** — merged into `agents/ARCHITECT.md`.
+- **`agents/TEST_MANAGER.md`**, **`agents/VERIFIER.md`**, **`agents/USER.md`** — merged into `agents/AUDITOR.md`.
+- **`agents/GITWRANGLER.md`** — absorbed into `agents/DEVELOPER.md`.
+- **`agents/DOCUMENTER.md`**, **`agents/DEPLOYER.md`** — merged into `agents/RELEASE_ENGINEER.md`.
+- **`verifier/run-N/`**, **`uat/run-N/`** folder conventions — replaced by unified `audit/run-N/`.
 
 ---
 

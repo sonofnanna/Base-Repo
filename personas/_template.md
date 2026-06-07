@@ -59,7 +59,7 @@ State each criterion in observable terms.
 
 ## Out-of-scope expectations
 
-What might this person reasonably expect that is **not** in scope for this project? Documenting these prevents over-promising during interviews and helps the User agent stay disciplined during UAT.
+What might this person reasonably expect that is **not** in scope for this project? Documenting these prevents over-promising during interviews and helps the Auditor stay disciplined during UAT.
 
 - Expectation one — and why it's out of scope.
 - Expectation two — and why it's out of scope.

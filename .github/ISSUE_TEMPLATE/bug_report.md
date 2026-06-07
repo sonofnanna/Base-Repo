@@ -44,13 +44,12 @@ Who is affected? How many users? What can they not do? Is there a workaround?
 - [ ] Minor — small defect, low user impact
 - [ ] Cosmetic — visual or wording only
 
-Final severity is set by the Verifier or Security Pentester, not the reporter.
+Final severity is set by the Auditor or Security Pentester, not the reporter.
 
 ## Linked findings
 
 If this bug was found by an agent, link the run output:
-- `verifier/run-N/...` or
-- `uat/run-N/...` or
+- `audit/run-N/...` or
 - `pen-test/run-N/...`
 
 ## Additional context

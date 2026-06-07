@@ -2,7 +2,7 @@
 
 This folder contains one `.md` file per **human role** that participates in or is affected by the work — both **end users** of the software being built and **engineering or business humans** the agents collaborate with or report to.
 
-The purpose is to give every agent a single source of truth for who the humans are, what they care about, and how to communicate with or design for them. Without this, the User agent invents personas, the Designer makes assumptions about user behaviour, and the Specifier can't ground stakeholder questions.
+The purpose is to give every agent a single source of truth for who the humans are, what they care about, and how to communicate with or design for them. Without this, the Auditor invents personas, the Designer makes assumptions about user behaviour, and the Architect can't ground stakeholder questions.
 
 ## Convention
 
@@ -49,20 +49,20 @@ How do they want to be communicated with by the system? Formal/casual, terse/ver
 How will this person know the system has worked for them? (For end users, this becomes UAT acceptance criteria. For stakeholders, this becomes signoff criteria.)
 
 ## Out-of-scope expectations
-What might this person expect that is explicitly NOT in scope for this project? Documenting this prevents the agents from over-promising and helps the User agent stay disciplined during UAT.
+What might this person expect that is explicitly NOT in scope for this project? Documenting this prevents the agents from over-promising and helps the Auditor stay disciplined during UAT.
 ```
 
 ## Which agents read which personas
 
 | Agent | When |
 |---|---|
-| Specifier | When the spec materials reference a user role, read the persona to ground the interview. Generate new persona stubs if a role appears in spec but has no file. |
-| Scoper | When ordering milestones by user impact. |
-| Planner | Generates per-project persona files. References them in the Designer brief and User agent brief. |
+| Architect | When spec materials reference a user role — reads the persona to ground the interview. Flags if a role appears in spec but has no file. |
+| Planner | Generates per-project persona files. References them in the Designer brief and Auditor brief. |
 | Designer | Designs for the personas — flows, copy, error messages, accessibility considerations are all persona-dependent. |
 | Developer | Reads personas to understand expected user behaviour at the boundary (form inputs, error responses, etc.). Does not invent persona behaviour. |
-| User | **Adopts** personas during UAT. Reads the persona before each scenario and stays in character. |
-| Retroer | Reviews whether persona definitions were adequate (User agent findings that say "the persona wouldn't do this" indicate persona gaps). |
+| Auditor | **Adopts** personas during UAT (Phase B). Reads the persona before each scenario and stays in character. |
+| Release Engineer | Reads personas to understand who the documentation serves. |
+| Retroer | Reviews whether persona definitions were adequate. Auditor UAT findings that say "the persona wouldn't do this" indicate persona gaps — propose updates. |
 
 ## Rules
 

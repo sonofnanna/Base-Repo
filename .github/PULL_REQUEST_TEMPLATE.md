@@ -9,9 +9,9 @@ What does this PR do? One or two paragraphs. Focus on outcome, not mechanics.
 
 ## Agent and milestone
 
-- **Agent producing this change:** [Specifier / Scoper / Planner / Designer / Developer / Verifier / User / Deployer / Security Pentester / Retroer / Human]
+- **Agent producing this change:** [Architect / Planner / Designer / Developer / Auditor / Release Engineer / Security Pentester / Retroer / Human]
 - **Milestone:** [Milestone number and title from `project/scope.md`, or N/A]
-- **Run number (if applicable):** [e.g. `verifier/run-3`, `uat/run-2`]
+- **Run number (if applicable):** [e.g. `audit/run-3`]
 
 ## Linked agent outputs
 
@@ -31,10 +31,9 @@ What does this PR do? One or two paragraphs. Focus on outcome, not mechanics.
 - [ ] `project/variations.md` updated if this PR includes any approved deviation from a governing document.
 - [ ] `CHANGELOG.md` updated if this PR changes the framework itself (not the application).
 
-## Verifier and User PASS evidence (for Deployer PRs only)
+## Auditor PASS evidence (for Release Engineer deployment PRs only)
 
-- Verifier PASS: `verifier/run-N/summary.md`
-- User PASS: `uat/run-N/summary.md`
+- Auditor PASS: `audit/run-N/summary.md`
 - Security Pentester PASS (if required): `pen-test/run-N/summary.md`
 
 ## Reviewer notes

@@ -46,9 +46,9 @@ This repository uses the AI Coding Framework. Key documents and locations:
 | [`project/spec.md`](project/spec.md) | Confirmed project specification |
 | [`project/scope.md`](project/scope.md) | Milestone breakdown |
 | [`project/variations.md`](project/variations.md) | Approved deviations from governing documents |
-| [`docs/architecture.md`](docs/architecture.md) | As-built architecture (produced by Documenter) |
-| [`docs/setup.md`](docs/setup.md) | Local development setup (produced by Documenter) |
-| [`docs/runbooks/`](docs/runbooks/) | Operational runbooks (produced by Documenter) |
+| [`docs/architecture.md`](docs/architecture.md) | As-built architecture (produced by Release Engineer) |
+| [`docs/setup.md`](docs/setup.md) | Local development setup (produced by Release Engineer) |
+| [`docs/runbooks/`](docs/runbooks/) | Operational runbooks (produced by Release Engineer) |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records (produced by Developer) |
 | [`design/`](design/) | UI designs and flow specifications |
 | [`src/`](src/) | Application source code |
@@ -82,4 +82,4 @@ Before opening a pull request, read:
 
 ---
 
-*Generated initially by the Planner from `project/spec.md`. Maintained by the Documenter and human contributors as the project evolves.*
+*Generated initially by the Planner from `project/spec.md`. Maintained by the Release Engineer and human contributors as the project evolves.*
